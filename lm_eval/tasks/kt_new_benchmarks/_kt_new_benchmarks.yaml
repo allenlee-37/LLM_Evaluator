@@ -1,0 +1,12 @@
+group: kt_new_benchmarks
+task:
+  - k_honorifics
+  - k_implicature
+  - k_lexicon
+  - k_referential
+  - ko_comprehensivegen
+  - k_honorifics_hard
+  - k_implicature_hard
+  - k_lexicon_hard
+  - k_referential_hard
+  - ko_comprehensivegen_hard

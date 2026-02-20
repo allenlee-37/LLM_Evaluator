@@ -1,0 +1,15 @@
+run_name: tiny-demo
+log_samples: false
+predict_only: false
+limit: 10
+tasks:
+  - lambada_openai
+models:
+  - name: tiny-gpt2
+    model: hf
+    model_args: pretrained=sshleifer/tiny-gpt2
+    batch_size: auto
+  - name: gpt2
+    model: hf
+    model_args: pretrained=gpt2
+    batch_size: auto

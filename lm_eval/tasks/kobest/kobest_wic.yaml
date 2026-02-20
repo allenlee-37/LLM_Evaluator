@@ -1,0 +1,38 @@
+tag:
+  - kobest
+task: kobest_wic
+dataset_path: skt/kobest_v1
+dataset_name: wic
+output_type: generate_until # multiple_choice
+training_split: train
+validation_split: validation
+test_split: test
+doc_to_text: !function utils.wic_doc_to_text
+doc_to_target: !function utils.wic_doc_to_target
+# doc_to_choice: ["아니오", "예"]
+metric_list:
+  - metric: exact_match
+    aggregation: mean
+    higher_is_better: True
+generation_kwargs:
+  until:
+    - "정답은: "
+  do_sample: false
+  max_gen_toks: 2000
+  temperature: 0.0
+metadata:
+  version: 1.0
+dataset_kwargs:
+  trust_remote_code: true
+filter_list:
+  - name: "get-answer"
+    filter:
+      - function: "regex"
+        regex_pattern: "(예|아니오)"
+      - function: "take_first"
+  # - name: "filter-thinking"
+  #   filter:
+  #     - function: "no-thinking"
+  #     - function: "regex"
+  #       regex_pattern: "(예|아니오)"
+  #     - function: "take_last"

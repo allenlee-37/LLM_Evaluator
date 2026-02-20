@@ -1,0 +1,9 @@
+/home/aitransformation/miniconda3/envs/aidatatf/lib/python3.10/site-packages/vllm/connections.py:8: RuntimeWarning: Failed to read commit hash:
+No module named 'vllm._version'
+  from vllm.version import __version__ as VLLM_VERSION
+2025-01-10:17:07:29,952 INFO     [__main__.py:279] Verbosity set to INFO
+2025-01-10:17:07:36,041 INFO     [__main__.py:376] Selected Tasks: ['ko_winogrande']
+2025-01-10:17:07:36,044 INFO     [evaluator.py:164] Setting random seed to 0 | Setting numpy seed to 1234 | Setting torch manual seed to 1234 | Setting fewshot manual seed to 1234
+2025-01-10:17:07:36,044 INFO     [evaluator.py:201] Initializing hf model, with arguments: {'pretrained': 'meta-llama/Llama-3.1-70B-Instruct', 'parallelize': True}
+2025-01-10:17:07:38,706 INFO     [huggingface.py:352] Model parallel was set to True, setting max memory per GPU to {0: 84537507840, 1: 84537507840, 2: 84537507840, 3: 84537507840} and device map to auto
+Loading checkpoint shards:   0%|          | 0/30 [00:00<?, ?it/s]Loading checkpoint shards:   3%|▎         | 1/30 [00:00<00:28,  1.03it/s]Loading checkpoint shards:   7%|▋         | 2/30 [00:01<00:26,  1.07it/s]Loading checkpoint shards:  10%|█         | 3/30 [00:02<00:24,  1.11it/s]

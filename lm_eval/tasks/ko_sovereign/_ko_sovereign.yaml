@@ -1,0 +1,11 @@
+group: ko_sovereign
+task:
+  - ko_sovereign_culture_folklore
+  - ko_sovereign_economics_finance
+  - ko_sovereign_education
+  - ko_sovereign_geography
+  - ko_sovereign_history
+  - ko_sovereign_language_literature
+  - ko_sovereign_law
+  - ko_sovereign_politics
+  - ko_sovereign_society

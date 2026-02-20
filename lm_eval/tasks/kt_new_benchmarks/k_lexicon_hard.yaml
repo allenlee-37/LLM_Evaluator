@@ -1,0 +1,7 @@
+include: _template_yaml
+dataset_name: null
+task: k_lexicon_hard
+dataset_kwargs:
+  data_files:
+    train: lm_eval/tasks/kt_new_benchmarks/data/k_lexicon_hard.jsonl
+    validation: lm_eval/tasks/kt_new_benchmarks/data/k_lexicon_hard.jsonl

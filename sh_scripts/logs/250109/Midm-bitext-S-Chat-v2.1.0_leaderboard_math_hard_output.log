@@ -1,0 +1,32 @@
+/home/aitransformation/miniconda3/envs/aidatatf/lib/python3.10/site-packages/vllm/connections.py:8: RuntimeWarning: Failed to read commit hash:
+No module named 'vllm._version'
+  from vllm.version import __version__ as VLLM_VERSION
+2025-01-09:09:22:12,657 INFO     [__main__.py:279] Verbosity set to INFO
+2025-01-09:09:22:18,708 INFO     [__main__.py:376] Selected Tasks: ['leaderboard_math_hard']
+2025-01-09:09:22:18,710 INFO     [evaluator.py:164] Setting random seed to 0 | Setting numpy seed to 1234 | Setting torch manual seed to 1234 | Setting fewshot manual seed to 1234
+2025-01-09:09:22:18,710 INFO     [evaluator.py:201] Initializing hf model, with arguments: {'pretrained': '/vfroot/n22-largeai/studio/Midm-bitext-S-Chat/midm-bitext-s-chat-210', 'parallelize': True}
+2025-01-09:09:22:20,774 INFO     [huggingface.py:352] Model parallel was set to True, setting max memory per GPU to {0: 84537507840, 1: 84537507840, 2: 84537507840, 3: 84537507840} and device map to auto
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:03,  1.08s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.06s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:03<00:01,  1.04s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.32it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.15it/s]
+2025-01-09:09:22:41,088 WARNING  [evaluator.py:270] Overwriting default num_fewshot of leaderboard_math_algebra_hard from 4 to 4
+2025-01-09:09:22:41,088 WARNING  [evaluator.py:270] Overwriting default num_fewshot of leaderboard_math_counting_and_prob_hard from 4 to 4
+2025-01-09:09:22:41,088 WARNING  [evaluator.py:270] Overwriting default num_fewshot of leaderboard_math_geometry_hard from 4 to 4
+2025-01-09:09:22:41,088 WARNING  [evaluator.py:270] Overwriting default num_fewshot of leaderboard_math_intermediate_algebra_hard from 4 to 4
+2025-01-09:09:22:41,088 WARNING  [evaluator.py:270] Overwriting default num_fewshot of leaderboard_math_num_theory_hard from 4 to 4
+2025-01-09:09:22:41,088 WARNING  [evaluator.py:270] Overwriting default num_fewshot of leaderboard_math_prealgebra_hard from 4 to 4
+2025-01-09:09:22:41,088 WARNING  [evaluator.py:270] Overwriting default num_fewshot of leaderboard_math_precalculus_hard from 4 to 4
+2025-01-09:09:22:41,095 INFO     [task.py:415] Building contexts for leaderboard_math_algebra_hard on rank 0...
+  0%|          | 0/307 [00:00<?, ?it/s] 18%|█▊        | 54/307 [00:00<00:00, 532.30it/s] 36%|███▌      | 109/307 [00:00<00:00, 537.62it/s] 53%|█████▎    | 163/307 [00:00<00:00, 535.84it/s] 71%|███████   | 218/307 [00:00<00:00, 538.73it/s] 89%|████████▊ | 272/307 [00:00<00:00, 538.05it/s]100%|██████████| 307/307 [00:00<00:00, 538.14it/s]
+2025-01-09:09:22:41,679 INFO     [task.py:415] Building contexts for leaderboard_math_counting_and_prob_hard on rank 0...
+  0%|          | 0/123 [00:00<?, ?it/s] 45%|████▍     | 55/123 [00:00<00:00, 544.06it/s] 89%|████████▉ | 110/123 [00:00<00:00, 545.14it/s]100%|██████████| 123/123 [00:00<00:00, 545.31it/s]
+2025-01-09:09:22:41,915 INFO     [task.py:415] Building contexts for leaderboard_math_geometry_hard on rank 0...
+  0%|          | 0/132 [00:00<?, ?it/s] 42%|████▏     | 55/132 [00:00<00:00, 541.16it/s] 83%|████████▎ | 110/132 [00:00<00:00, 545.03it/s]100%|██████████| 132/132 [00:00<00:00, 544.17it/s]
+2025-01-09:09:22:42,167 INFO     [task.py:415] Building contexts for leaderboard_math_intermediate_algebra_hard on rank 0...
+  0%|          | 0/280 [00:00<?, ?it/s] 20%|█▉        | 55/280 [00:00<00:00, 540.39it/s] 39%|███▉      | 110/280 [00:00<00:00, 543.94it/s] 59%|█████▉    | 165/280 [00:00<00:00, 541.40it/s] 79%|███████▊  | 220/280 [00:00<00:00, 543.75it/s] 98%|█████████▊| 275/280 [00:00<00:00, 544.74it/s]100%|██████████| 280/280 [00:00<00:00, 543.50it/s]
+2025-01-09:09:22:42,695 INFO     [task.py:415] Building contexts for leaderboard_math_num_theory_hard on rank 0...
+  0%|          | 0/154 [00:00<?, ?it/s] 35%|███▌      | 54/154 [00:00<00:00, 539.15it/s] 71%|███████   | 109/154 [00:00<00:00, 543.06it/s]100%|██████████| 154/154 [00:00<00:00, 542.17it/s]
+2025-01-09:09:22:42,990 INFO     [task.py:415] Building contexts for leaderboard_math_prealgebra_hard on rank 0...
+  0%|          | 0/193 [00:00<?, ?it/s] 28%|██▊       | 55/193 [00:00<00:00, 546.25it/s] 57%|█████▋    | 110/193 [00:00<00:00, 547.53it/s] 86%|████████▌ | 166/193 [00:00<00:00, 548.99it/s]100%|██████████| 193/193 [00:00<00:00, 548.79it/s]
+2025-01-09:09:22:43,352 INFO     [task.py:415] Building contexts for leaderboard_math_precalculus_hard on rank 0...
+  0%|          | 0/135 [00:00<?, ?it/s] 41%|████      | 55/135 [00:00<00:00, 546.20it/s] 81%|████████▏ | 110/135 [00:00<00:00, 544.81it/s]100%|██████████| 135/135 [00:00<00:00, 543.96it/s]
+2025-01-09:09:22:43,609 INFO     [evaluator.py:496] Running generate_until requests
+Running generate_until requests:   0%|          | 0/1324 [00:00<?, ?it/s]

@@ -1,0 +1,7 @@
+include: _template_yaml
+dataset_name: null
+task: ko_sovereign_law
+dataset_kwargs:
+  data_files:
+    train: lm_eval/tasks/ko_sovereign/data/ko_sovereign_law.jsonl
+    validation: lm_eval/tasks/ko_sovereign/data/ko_sovereign_law.jsonl

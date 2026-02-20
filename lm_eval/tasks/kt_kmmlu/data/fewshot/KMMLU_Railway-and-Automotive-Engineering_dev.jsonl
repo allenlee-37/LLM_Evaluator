@@ -1,0 +1,5 @@
+{"id": "fw00001", "category": "Railway and Automotive Engineering", "question": "경유를 사용하는 자동차에서 배출되는 오염물질과 가장 거리가 먼 것은?", "answer": 2, "A": "매연", "B": "알데히드", "C": "입자상물질", "D": "질소산화물"}
+{"id": "fw00002", "category": "Railway and Automotive Engineering", "question": "믹서 방식의 LPG엔진과 비교한 LPI엔진의 장점으로 틀린 것은?", "answer": 1, "A": "연료의 보관성 향상", "B": "역화 발생 문제 개선", "C": "겨울철 냉간 시동성 향상", "D": "정밀한 공연비 제어로 연비 향상"}
+{"id": "fw00003", "category": "Railway and Automotive Engineering", "question": "실린더 지름과 행정이 70×70㎜이고, 회전속도가 3000rpm인 기관의 밸브 지름은 약 몇 ㎜ 인가? (단, 밸브를 통과하는 가스의 속도는 50m/sec이다.)", "answer": 2, "A": "12.2", "B": "26.2", "C": "32.5", "D": "46.5"}
+{"id": "fw00004", "category": "Railway and Automotive Engineering", "question": "행정 체적이 800cc, 크랭크축 회전수 1000rpm, 체적효율 80%, 2행정 사이클 기관의 흡기중량 유량은 몇 g/s인가? (단, 흡기의 비중량은 1.25kg/m3이다.)", "answer": 2, "A": "11.67", "B": "13.33", "C": "16.67", "D": "20.33"}
+{"id": "fw00005", "category": "Railway and Automotive Engineering", "question": "유체 커플링식 냉각 팬에 대한 설명으로 틀린 것은?", "answer": 1, "A": "라디에이터 앞쪽에 설치", "B": "물 펌프축과 일체로 회전", "C": "라디에이터 통풍을 도와줌", "D": "기관의 과냉 및 소음방지를 위해 일정 회전수이상 시 슬립 발생"}

@@ -1,0 +1,8 @@
+dataset_name: Education
+include: _template_yaml
+task: kt_kmmlu_education
+dataset_kwargs:
+  trust_remote_code: true
+  data_files:
+    test: ./lm_eval/tasks/kt_kmmlu/data/test/Education.jsonl
+    fewshot: ./lm_eval/tasks/kt_kmmlu/data/fewshot/KMMLU_Education_dev.jsonl

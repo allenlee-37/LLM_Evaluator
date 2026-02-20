@@ -1,0 +1,21 @@
+/home/aitransformation/miniconda3/envs/aidatatf/lib/python3.10/site-packages/vllm/connections.py:8: RuntimeWarning: Failed to read commit hash:
+No module named 'vllm._version'
+  from vllm.version import __version__ as VLLM_VERSION
+2025-01-08:17:52:52,015 INFO     [__main__.py:279] Verbosity set to INFO
+2025-01-08:17:52:58,139 INFO     [__main__.py:376] Selected Tasks: ['kobest']
+2025-01-08:17:52:58,142 INFO     [evaluator.py:164] Setting random seed to 0 | Setting numpy seed to 1234 | Setting torch manual seed to 1234 | Setting fewshot manual seed to 1234
+2025-01-08:17:52:58,142 INFO     [evaluator.py:201] Initializing hf model, with arguments: {'pretrained': '/vfroot/n22-largeai/studio/Midm-bitext-S-Chat/midm-bitext-s-chat-210', 'parallelize': True}
+2025-01-08:17:53:00,221 INFO     [huggingface.py:352] Model parallel was set to True, setting max memory per GPU to {0: 84537507840, 1: 84537507840, 2: 84537507840, 3: 84537507840} and device map to auto
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:03,  1.10s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.08s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:03<00:01,  1.05s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.30it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.14it/s]
+2025-01-08:17:53:11,705 INFO     [task.py:415] Building contexts for kobest_copa on rank 0...
+  0%|          | 0/1000 [00:00<?, ?it/s]100%|██████████| 1000/1000 [00:00<00:00, 128258.33it/s]
+2025-01-08:17:53:11,739 INFO     [task.py:415] Building contexts for kobest_hellaswag on rank 0...
+  0%|          | 0/500 [00:00<?, ?it/s] 28%|██▊       | 138/500 [00:00<00:00, 1369.77it/s] 55%|█████▌    | 275/500 [00:00<00:00, 1362.32it/s] 83%|████████▎ | 414/500 [00:00<00:00, 1373.90it/s]100%|██████████| 500/500 [00:00<00:00, 1370.14it/s]
+2025-01-08:17:53:12,133 INFO     [task.py:415] Building contexts for kobest_wic on rank 0...
+  0%|          | 0/1260 [00:00<?, ?it/s]100%|██████████| 1260/1260 [00:00<00:00, 134357.63it/s]
+2025-01-08:17:53:12,172 INFO     [task.py:415] Building contexts for kobest_boolq on rank 0...
+  0%|          | 0/1404 [00:00<?, ?it/s] 20%|██        | 281/1404 [00:00<00:00, 2806.54it/s] 40%|████      | 562/1404 [00:00<00:00, 2805.68it/s] 60%|██████    | 848/1404 [00:00<00:00, 2827.17it/s] 81%|████████  | 1134/1404 [00:00<00:00, 2837.72it/s]100%|██████████| 1404/1404 [00:00<00:00, 2834.61it/s]
+2025-01-08:17:53:12,695 INFO     [task.py:415] Building contexts for kobest_sentineg on rank 0...
+  0%|          | 0/397 [00:00<?, ?it/s]100%|██████████| 397/397 [00:00<00:00, 133756.82it/s]
+2025-01-08:17:53:12,704 INFO     [evaluator.py:496] Running generate_until requests
+Running generate_until requests:   0%|          | 0/4561 [00:00<?, ?it/s]

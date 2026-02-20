@@ -1,0 +1,42 @@
+dataset_path: Idavidrein/gpqa
+output_type: generate_until
+process_docs: !function utils.process_docs
+training_split: train
+# Because huggingface dataset only has train split
+validation_split: train
+test_split: null
+doc_to_text: "What is the correct answer to this question:{{Question.strip()}}
+(A) {{choice1}}
+(B) {{choice2}}
+(C) {{choice3}}
+(D) {{choice4}}
+Answer： Please provide only one letter (A, B, C, or D) as the answer, without any additional explanation."
+doc_to_target: answer_str
+num_fewshot: 0
+
+metric_list:
+  - metric: exact_match
+    aggregation: mean
+    higher_is_better: true
+    ignore_case: true
+    ignore_punctuation: true
+    regexes_to_ignore:
+          - " "
+
+filter_list:
+  - name: "get-answer"
+    filter:
+      - function: "regex"
+        regex_pattern: "([A-D])"
+      - function: "take_first"
+
+generation_kwargs:
+  until:
+    - "Q:"
+    - "\n\n"
+    - "</s>"
+    - "."
+  do_sample: false
+  temperature: 0.0
+metadata:
+  version: 2.0

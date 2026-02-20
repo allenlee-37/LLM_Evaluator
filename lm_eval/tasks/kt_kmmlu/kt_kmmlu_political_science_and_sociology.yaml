@@ -1,0 +1,8 @@
+dataset_name: Political-Science-and-Sociology
+include: _template_yaml
+task: kt_kmmlu_political_science_and_sociology
+dataset_kwargs:
+  trust_remote_code: true
+  data_files:
+    test: ./lm_eval/tasks/kt_kmmlu/data/test/Political_Science_and_Sociology.jsonl
+    fewshot: ./lm_eval/tasks/kt_kmmlu/data/fewshot/KMMLU_Political-Science-and-Sociology_dev.jsonl

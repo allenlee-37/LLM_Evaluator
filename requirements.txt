@@ -1,0 +1,6 @@
+-e .
+fastapi>=0.110
+uvicorn[standard]>=0.23
+pydantic>=2.8
+pyyaml>=6.0
+pillow>=10.0

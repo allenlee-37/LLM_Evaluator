@@ -1,0 +1,7 @@
+include: _template_yaml
+dataset_name: null
+task: grade_7_civil_service_constitution_chapterly
+dataset_kwargs:
+  data_files:
+    train: lm_eval/tasks/KT_benchmarks/grade_7_civil_service/data/grade_7_civil_service_constitution_chapterly.jsonl
+    validation: lm_eval/tasks/KT_benchmarks/grade_7_civil_service/data/grade_7_civil_service_constitution_chapterly.jsonl

@@ -1,0 +1,7 @@
+include: _template_yaml
+dataset_name: null
+task: korean_history_joseon
+dataset_kwargs:
+  data_files:
+    train: lm_eval/tasks/KT_benchmarks/korean_history/data/korean_history_joseon.jsonl
+    validation: lm_eval/tasks/KT_benchmarks/korean_history/data/korean_history_joseon.jsonl

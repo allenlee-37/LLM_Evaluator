@@ -1,0 +1,8 @@
+dataset_name: Social-Welfare
+include: _template_yaml
+task: kt_kmmlu_social_welfare
+dataset_kwargs:
+  trust_remote_code: true
+  data_files:
+    test: ./lm_eval/tasks/kt_kmmlu/data/test/Social_Welfare.jsonl
+    fewshot: ./lm_eval/tasks/kt_kmmlu/data/fewshot/KMMLU_Social-Welfare_dev.jsonl

@@ -1,0 +1,5 @@
+{"id": "fw00001", "category": "Refrigerating Machinery", "question": "보일러 입구의 압력이 9800 kN/m2 이고, 응축기의 압력이 4900 N/m2 일 때 펌프 일은 약 몇 kJ/kg 인가? (단, 물의 비체적은 0.001 m3/kg 이다.)", "answer": 1, "A": "-9.79", "B": "-15.17", "C": "-87.25", "D": "-180.52"}
+{"id": "fw00002", "category": "Refrigerating Machinery", "question": "피스턴-실린더 장치 내에 있는 공기가 0.3m3에서 0.1m3으로 압축되었다. 압축되는 동안 압력과 체적 사이에 P=aV-2의 관계가 성립하며, 계수 a=6 kPaㆍm2 이다. 이 과정 동안 공기가 한 일은 얼마인가?", "answer": 4, "A": "-53.3 kJ", "B": "-1.1 kJ", "C": "253 kJ", "D": "-40 kJ"}
+{"id": "fw00003", "category": "Refrigerating Machinery", "question": "어떤 유체의 밀도가 741 kg/m3 이다. 이 유체의 비체적은 약 몇 m3kg인가?", "answer": 2, "A": "0.78×10-3", "B": "1.35×10-3", "C": "2.35×10-3", "D": "2.98×10-3"}
+{"id": "fw00004", "category": "Refrigerating Machinery", "question": "1 kg의 기체가 압력 50 kPa, 체적 2.5m3 상태에서 압력 1.2 MPa, 체적 0.2m3의 상태로 변하였다. 엔탈피의 변화량은 약 몇 kJ 인가? (단, 내부에너지의 증가 U2-U1=0이다.)", "answer": 4, "A": "306", "B": "206", "C": "155", "D": "115"}
+{"id": "fw00005", "category": "Refrigerating Machinery", "question": "주위의 온도가 27℃일 때, -73℃에서 1kJ의 냉동효과를 얻으려 한다. 냉동 사이클을 구동하는데 필요한 최소일은 얼마인가?", "answer": 4, "A": "2 kJ", "B": "1.5 kJ", "C": "1 kJ", "D": "0.5 kJ"}

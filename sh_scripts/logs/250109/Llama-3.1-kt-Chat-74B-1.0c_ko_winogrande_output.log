@@ -1,0 +1,45 @@
+/home/aitransformation/miniconda3/envs/aidatatf/lib/python3.10/site-packages/vllm/connections.py:8: RuntimeWarning: Failed to read commit hash:
+No module named 'vllm._version'
+  from vllm.version import __version__ as VLLM_VERSION
+2025-01-09:01:12:09,528 INFO     [__main__.py:279] Verbosity set to INFO
+2025-01-09:01:12:15,791 INFO     [__main__.py:376] Selected Tasks: ['ko_winogrande']
+2025-01-09:01:12:15,794 INFO     [evaluator.py:164] Setting random seed to 0 | Setting numpy seed to 1234 | Setting torch manual seed to 1234 | Setting fewshot manual seed to 1234
+2025-01-09:01:12:15,794 INFO     [evaluator.py:201] Initializing hf model, with arguments: {'pretrained': '/vfroot/n22-model/hub/llama3_1_74B-kt-v1_0c', 'parallelize': True}
+2025-01-09:01:12:18,059 INFO     [huggingface.py:352] Model parallel was set to True, setting max memory per GPU to {0: 84537507840, 1: 84537507840, 2: 84537507840, 3: 84537507840} and device map to auto
+Loading checkpoint shards:   0%|          | 0/16 [00:00<?, ?it/s]Loading checkpoint shards:   6%|▋         | 1/16 [00:01<00:25,  1.72s/it]Loading checkpoint shards:  12%|█▎        | 2/16 [00:03<00:22,  1.61s/it]Loading checkpoint shards:  19%|█▉        | 3/16 [00:04<00:20,  1.59s/it]Loading checkpoint shards:  25%|██▌       | 4/16 [00:06<00:18,  1.58s/it]Loading checkpoint shards:  31%|███▏      | 5/16 [00:08<00:17,  1.61s/it]Loading checkpoint shards:  38%|███▊      | 6/16 [00:09<00:16,  1.63s/it]Loading checkpoint shards:  44%|████▍     | 7/16 [00:11<00:14,  1.64s/it]Loading checkpoint shards:  50%|█████     | 8/16 [00:12<00:13,  1.63s/it]Loading checkpoint shards:  56%|█████▋    | 9/16 [00:14<00:11,  1.63s/it]Loading checkpoint shards:  62%|██████▎   | 10/16 [00:16<00:09,  1.64s/it]Loading checkpoint shards:  69%|██████▉   | 11/16 [00:18<00:08,  1.67s/it]Loading checkpoint shards:  75%|███████▌  | 12/16 [00:19<00:06,  1.67s/it]Loading checkpoint shards:  81%|████████▏ | 13/16 [00:21<00:04,  1.66s/it]Loading checkpoint shards:  88%|████████▊ | 14/16 [00:23<00:03,  1.68s/it]Loading checkpoint shards:  94%|█████████▍| 15/16 [00:24<00:01,  1.60s/it]Loading checkpoint shards: 100%|██████████| 16/16 [00:24<00:00,  1.27s/it]Loading checkpoint shards: 100%|██████████| 16/16 [00:24<00:00,  1.56s/it]
+Traceback (most recent call last):
+  File "/home/aitransformation/miniconda3/envs/aidatatf/bin/lm_eval", line 8, in <module>
+    sys.exit(cli_evaluate())
+  File "/home/aitransformation/KT-lm-evaluation-harness/lm_eval/__main__.py", line 382, in cli_evaluate
+    results = evaluator.simple_evaluate(
+  File "/home/aitransformation/KT-lm-evaluation-harness/lm_eval/utils.py", line 397, in _wrapper
+    return fn(*args, **kwargs)
+  File "/home/aitransformation/KT-lm-evaluation-harness/lm_eval/evaluator.py", line 235, in simple_evaluate
+    task_dict = get_task_dict(tasks, task_manager)
+  File "/home/aitransformation/KT-lm-evaluation-harness/lm_eval/tasks/__init__.py", line 618, in get_task_dict
+    task_name_from_string_dict = task_manager.load_task_or_group(
+  File "/home/aitransformation/KT-lm-evaluation-harness/lm_eval/tasks/__init__.py", line 414, in load_task_or_group
+    collections.ChainMap(*map(self._load_individual_task_or_group, task_list))
+  File "/home/aitransformation/KT-lm-evaluation-harness/lm_eval/tasks/__init__.py", line 314, in _load_individual_task_or_group
+    return _load_task(task_config, task=name_or_config)
+  File "/home/aitransformation/KT-lm-evaluation-harness/lm_eval/tasks/__init__.py", line 280, in _load_task
+    task_object = ConfigurableTask(config=config)
+  File "/home/aitransformation/KT-lm-evaluation-harness/lm_eval/api/task.py", line 819, in __init__
+    self.download(self.config.dataset_kwargs)
+  File "/home/aitransformation/KT-lm-evaluation-harness/lm_eval/api/task.py", line 926, in download
+    self.dataset = datasets.load_dataset(
+  File "/home/aitransformation/miniconda3/envs/aidatatf/lib/python3.10/site-packages/datasets/load.py", line 2074, in load_dataset
+    builder_instance = load_dataset_builder(
+  File "/home/aitransformation/miniconda3/envs/aidatatf/lib/python3.10/site-packages/datasets/load.py", line 1795, in load_dataset_builder
+    dataset_module = dataset_module_factory(
+  File "/home/aitransformation/miniconda3/envs/aidatatf/lib/python3.10/site-packages/datasets/load.py", line 1551, in dataset_module_factory
+    ).get_module()
+  File "/home/aitransformation/miniconda3/envs/aidatatf/lib/python3.10/site-packages/datasets/load.py", line 935, in get_module
+    data_files = DataFilesDict.from_patterns(
+  File "/home/aitransformation/miniconda3/envs/aidatatf/lib/python3.10/site-packages/datasets/data_files.py", line 721, in from_patterns
+    else DataFilesList.from_patterns(
+  File "/home/aitransformation/miniconda3/envs/aidatatf/lib/python3.10/site-packages/datasets/data_files.py", line 624, in from_patterns
+    resolve_pattern(
+  File "/home/aitransformation/miniconda3/envs/aidatatf/lib/python3.10/site-packages/datasets/data_files.py", line 411, in resolve_pattern
+    raise FileNotFoundError(error_msg)
+FileNotFoundError: Unable to find '/home/aitransformation/KT-lm-evaluation-harness/sh_scripts/./lm_eval/tasks/ko_winogrande/data/ko_winogrande_test.jsonl'

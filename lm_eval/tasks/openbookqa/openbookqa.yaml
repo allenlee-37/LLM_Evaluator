@@ -1,0 +1,27 @@
+task: openbookqa
+dataset_path: openbookqa
+dataset_name: main
+output_type: generate_until
+training_split: train
+validation_split: validation
+test_split: test
+doc_to_text: !function utils.doc_to_text # question_stem
+doc_to_target: !function utils.doc_to_target #"{{choices.label.index(answerKey.lstrip())}}"
+# doc_to_choice: "{{choices.text}}"
+should_decontaminate: true
+doc_to_decontamination_query: question_stem
+metric_list:
+  - metric: exact_match
+    aggregation: mean
+    higher_is_better: true
+  - metric: exact_match
+    aggregation: mean
+    higher_is_better: true
+metadata:
+  version: 1.0
+filter_list:
+  - name: "get-answer"
+    filter:
+      - function: "regex"
+        regex_pattern: "[①②③④]"
+      - function: "take_first"

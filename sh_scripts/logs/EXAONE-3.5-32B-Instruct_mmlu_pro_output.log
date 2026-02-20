@@ -1,0 +1,4 @@
+/home/aitransformation/miniconda3/envs/aidatatf/lib/python3.10/site-packages/vllm/connections.py:8: RuntimeWarning: Failed to read commit hash:
+No module named 'vllm._version'
+  from vllm.version import __version__ as VLLM_VERSION
+2025-01-10:17:07:23,682 INFO     [__main__.py:279] Verbosity set to INFO

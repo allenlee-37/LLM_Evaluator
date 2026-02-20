@@ -1,0 +1,5 @@
+{"id": "fw00001", "category": "Maritime Engineering", "question": "복원력을 갖는 안정 평형 상태인 선박의 메타센터 높이의 조건은?", "answer": 1, "A": "GM ＞ 0", "B": "GM = 0", "C": "GM ＜ 0", "D": "GM = -1"}
+{"id": "fw00002", "category": "Maritime Engineering", "question": "일반조선용 강재가 가져야 하는 성질은?", "answer": 1, "A": "냉간가공이 가능하고, 선상가열해도 좋은 것", "B": "냉간가공이 가능하고, 선상가열을 못하는 것", "C": "극저온(極低溫)에서 파괴되지 않는 것", "D": "용접할 수 없는 것"}
+{"id": "fw00003", "category": "Maritime Engineering", "question": "선형에 따라 분류한 선박의 종류에 해당되지 않는 것은?", "answer": 1, "A": "준설선", "B": "3도형선", "C": "평갑판선", "D": "트렁크선"}
+{"id": "fw00004", "category": "Maritime Engineering", "question": "따뜻하고 밀도가 낮은 물은 수심이 얕은 곳에 위치하며 차고 밀도가 높은 물은 수심이 깊은 곳에 위치한다. 이 때 두 물이 만나서 형성하는 경계면은?", "answer": 3, "A": "염분약층", "B": "열전도층", "C": "수온약층", "D": "조경층"}
+{"id": "fw00005", "category": "Maritime Engineering", "question": "압축공기에 포함된 불활성 기체로서 지방질에 용해가 잘되고 압력이 증가함에 따라 강한 마취효과를 내는 주된기체는?", "answer": 2, "A": "헬륨", "B": "산소", "C": "질소", "D": "아르곤"}

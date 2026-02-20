@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LLM Evaluator</title>
+    <style>
+      :root {
+        --bg: #0f172a;
+        --panel: #111827;
+        --accent: #22d3ee;
+        --text: #e2e8f0;
+        --muted: #94a3b8;
+        --border: #1f2937;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+        background:
+          radial-gradient(circle at 20% 20%, #1f2937, #0b1224 50%),
+          radial-gradient(circle at 80% 0%, #1f2937, #0b1224 40%), var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+      }
+      header {
+        padding: 32px 40px;
+        border-bottom: 1px solid var(--border);
+        backdrop-filter: blur(6px);
+        position: sticky;
+        top: 0;
+        background: rgba(15, 23, 42, 0.8);
+        z-index: 2;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 28px;
+        letter-spacing: -0.02em;
+      }
+      p.lead {
+        margin: 0;
+        color: var(--muted);
+      }
+      main {
+        padding: 24px 40px 80px;
+        display: grid;
+        gap: 24px;
+        grid-template-columns: 1fr 1fr;
+      }
+      section {
+        background: linear-gradient(
+          145deg,
+          rgba(34, 211, 238, 0.04),
+          rgba(34, 211, 238, 0.01)
+        );
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 20px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      }
+      section h2 {
+        margin: 0 0 12px;
+        font-size: 18px;
+        letter-spacing: -0.01em;
+      }
+      label {
+        display: block;
+        margin-bottom: 6px;
+        color: var(--muted);
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+      select,
+      textarea,
+      button {
+        width: 100%;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.02);
+        color: var(--text);
+        font-size: 15px;
+        padding: 10px 12px;
+      }
+      textarea {
+        min-height: 240px;
+        resize: vertical;
+        font-family: "JetBrains Mono", monospace;
+      }
+      button {
+        cursor: pointer;
+        font-weight: 600;
+        border: 1px solid var(--accent);
+        background: linear-gradient(135deg, #22d3ee, #0ea5e9);
+        color: #0b1224;
+        transition:
+          transform 0.08s ease,
+          box-shadow 0.08s ease;
+      }
+      button:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 10px 30px rgba(14, 165, 233, 0.35);
+      }
+      .grid-2 {
+        display: grid;
+        gap: 12px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(34, 211, 238, 0.08);
+        color: var(--accent);
+        font-size: 13px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 12px;
+        font-size: 14px;
+      }
+      th,
+      td {
+        padding: 10px 8px;
+        border-bottom: 1px solid var(--border);
+        text-align: left;
+      }
+      th {
+        color: var(--muted);
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 12px;
+        letter-spacing: 0.04em;
+      }
+      code {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 2px 6px;
+        border-radius: 6px;
+      }
+      .muted {
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>LLM Evaluator</h1>
+      <p class="lead">
+        Mini SaaS runner for YAML-driven model comparisons, metrics, and
+        exports.
+      </p>
+    </header>
+    <main>
+      <section>
+        <h2>1. Pick or edit a YAML config</h2>
+        <div class="grid-2">
+          <div>
+            <label for="config-select">Configs</label>
+            <select id="config-select"></select>
+          </div>
+          <div>
+            <label for="run-name">Run name</label>
+            <input id="run-name" type="text" placeholder="optional label" />
+          </div>
+        </div>
+        <label for="config-preview">Preview</label>
+        <textarea id="config-preview" readonly></textarea>
+        <button id="start-run">Start comparison run</button>
+        <p class="muted" style="margin-top: 8px">
+          Runs execute asynchronously; keep the tab open to watch progress.
+        </p>
+      </section>
+
+      <section>
+        <h2>2. Latest runs</h2>
+        <div id="runs-container"></div>
+      </section>
+
+      <section style="grid-column: 1 / span 2">
+        <h2>3. Leaderboard</h2>
+        <div id="leaderboard"></div>
+      </section>
+    </main>
+
+    <script>
+      const configSelect = document.getElementById("config-select");
+      const configPreview = document.getElementById("config-preview");
+      const runNameInput = document.getElementById("run-name");
+      const runsContainer = document.getElementById("runs-container");
+      const leaderboardContainer = document.getElementById("leaderboard");
+
+      async function fetchConfigs() {
+        const res = await fetch("/api/configs");
+        const data = await res.json();
+        configSelect.innerHTML = "";
+        data.configs.forEach((name, idx) => {
+          const opt = document.createElement("option");
+          opt.value = name;
+          opt.textContent = name;
+          if (idx === 0) opt.selected = true;
+          configSelect.appendChild(opt);
+        });
+        if (data.configs.length) loadConfig(data.configs[0]);
+      }
+
+      async function loadConfig(name) {
+        const res = await fetch(`/api/configs/${encodeURIComponent(name)}`);
+        const data = await res.json();
+        configPreview.value = data.content;
+      }
+
+      async function startRun() {
+        const configPath = configSelect.value;
+        const payload = { config_path: configPath };
+        if (runNameInput.value.trim()) {
+          payload.run_name = runNameInput.value.trim();
+        }
+        const res = await fetch("/api/runs", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        if (!res.ok) {
+          const err = await res.json();
+          alert(err.detail || "Failed to start run");
+          return;
+        }
+        const data = await res.json();
+        alert(`Run ${data.run_id} accepted`);
+        refreshRuns();
+      }
+
+      async function refreshRuns() {
+        const res = await fetch("/api/runs");
+        const data = await res.json();
+        renderRuns(data.runs);
+        renderLeaderboard(data.runs);
+      }
+
+      function renderRuns(runs) {
+        if (!runs.length) {
+          runsContainer.innerHTML = '<p class="muted">No runs yet.</p>';
+          return;
+        }
+        const rows = runs
+          .map((run) => {
+            const link =
+              run.log_path ?
+                `<a href="/api/runs/${run.run_id}/log" target="_blank">log</a>`
+              : "-";
+            const macro =
+              run.summary?.leaderboard?.[0]?.macro_avg?.toFixed?.(3) ?? "-";
+            return `<tr>
+          <td>${run.run_id}</td>
+          <td>${run.run_name || "-"}</td>
+          <td><span class="status-pill">${run.status}</span></td>
+          <td>${macro}</td>
+          <td>${link}</td>
+        </tr>`;
+          })
+          .join("");
+        runsContainer.innerHTML = `<table>
+        <thead><tr><th>Run</th><th>Name</th><th>Status</th><th>Macro</th><th>Log</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>`;
+      }
+
+      function renderLeaderboard(runs) {
+        const completed = runs.filter(
+          (r) => r.summary && r.summary.leaderboard,
+        );
+        if (!completed.length) {
+          leaderboardContainer.innerHTML =
+            '<p class="muted">No completed runs yet.</p>';
+          return;
+        }
+        const latest = completed[completed.length - 1].summary.leaderboard;
+        const rows = latest
+          .map(
+            (entry) => `<tr>
+          <td>${entry.model}</td>
+          <td>${entry.macro_avg?.toFixed?.(3) ?? "-"}</td>
+        </tr>`,
+          )
+          .join("");
+        leaderboardContainer.innerHTML = `<table>
+        <thead><tr><th>Model</th><th>Macro Avg</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>`;
+      }
+
+      document.getElementById("start-run").addEventListener("click", startRun);
+      configSelect.addEventListener("change", (e) =>
+        loadConfig(e.target.value),
+      );
+
+      fetchConfigs();
+      refreshRuns();
+      setInterval(refreshRuns, 6000);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,8 @@
+dataset_name: Gas-Technology-and-Engineering
+include: _template_yaml
+task: kt_kmmlu_gas_technology_and_engineering
+dataset_kwargs:
+  trust_remote_code: true
+  data_files:
+    test: ./lm_eval/tasks/kt_kmmlu/data/test/Gas_Technology_and_Engineering.jsonl
+    fewshot: ./lm_eval/tasks/kt_kmmlu/data/fewshot/KMMLU_Gas-Technology-and-Engineering_dev.jsonl

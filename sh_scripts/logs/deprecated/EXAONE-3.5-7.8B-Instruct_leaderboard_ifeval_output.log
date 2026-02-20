@@ -1,0 +1,71 @@
+/home/aitransformation/miniconda3/envs/aidatatf/lib/python3.10/site-packages/vllm/connections.py:8: RuntimeWarning: Failed to read commit hash:
+No module named 'vllm._version'
+  from vllm.version import __version__ as VLLM_VERSION
+2025-01-07:16:33:05,177 INFO     [__main__.py:279] Verbosity set to INFO
+2025-01-07:16:33:11,307 INFO     [__main__.py:376] Selected Tasks: ['leaderboard_ifeval']
+2025-01-07:16:33:11,310 INFO     [evaluator.py:164] Setting random seed to 0 | Setting numpy seed to 1234 | Setting torch manual seed to 1234 | Setting fewshot manual seed to 1234
+2025-01-07:16:33:11,310 INFO     [evaluator.py:201] Initializing hf model, with arguments: {'pretrained': 'LGAI-EXAONE/EXAONE-3.5-7.8B-Instruct', 'parallelize': True, 'trust_remote_code': True}
+2025-01-07:16:33:13,511 INFO     [huggingface.py:496] Model type cannot be determined. Using default model type 'causal'
+2025-01-07:16:33:19,142 INFO     [huggingface.py:352] Model parallel was set to True, setting max memory per GPU to {0: 84537507840, 1: 84537507840} and device map to auto
+Downloading shards:   0%|          | 0/7 [00:00<?, ?it/s]Downloading shards:  14%|█▍        | 1/7 [01:58<11:50, 118.38s/it]Downloading shards:  14%|█▍        | 1/7 [02:51<17:10, 171.73s/it]
+Traceback (most recent call last):
+  File "/home/aitransformation/miniconda3/envs/aidatatf/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 1381, in _hf_hub_download_to_cache_dir
+    _download_to_tmp_and_move(
+  File "/home/aitransformation/miniconda3/envs/aidatatf/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 1915, in _download_to_tmp_and_move
+    http_get(
+  File "/home/aitransformation/miniconda3/envs/aidatatf/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 541, in http_get
+    for chunk in r.iter_content(chunk_size=constants.DOWNLOAD_CHUNK_SIZE):
+  File "/home/aitransformation/miniconda3/envs/aidatatf/lib/python3.10/site-packages/requests/models.py", line 820, in generate
+    yield from self.raw.stream(chunk_size, decode_content=True)
+  File "/home/aitransformation/miniconda3/envs/aidatatf/lib/python3.10/site-packages/urllib3/response.py", line 1060, in stream
+    data = self.read(amt=amt, decode_content=decode_content)
+  File "/home/aitransformation/miniconda3/envs/aidatatf/lib/python3.10/site-packages/urllib3/response.py", line 949, in read
+    data = self._raw_read(amt)
+  File "/home/aitransformation/miniconda3/envs/aidatatf/lib/python3.10/site-packages/urllib3/response.py", line 873, in _raw_read
+    data = self._fp_read(amt, read1=read1) if not fp_closed else b""
+  File "/home/aitransformation/miniconda3/envs/aidatatf/lib/python3.10/site-packages/urllib3/response.py", line 856, in _fp_read
+    return self._fp.read(amt) if amt is not None else self._fp.read()
+  File "/home/aitransformation/miniconda3/envs/aidatatf/lib/python3.10/http/client.py", line 466, in read
+    s = self.fp.read(amt)
+  File "/home/aitransformation/miniconda3/envs/aidatatf/lib/python3.10/socket.py", line 705, in readinto
+    return self._sock.recv_into(b)
+  File "/home/aitransformation/miniconda3/envs/aidatatf/lib/python3.10/ssl.py", line 1307, in recv_into
+    return self.read(nbytes, buffer)
+  File "/home/aitransformation/miniconda3/envs/aidatatf/lib/python3.10/ssl.py", line 1163, in read
+    return self._sslobj.read(len, buffer)
+KeyboardInterrupt
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/aitransformation/miniconda3/envs/aidatatf/bin/lm_eval", line 8, in <module>
+    sys.exit(cli_evaluate())
+  File "/home/aitransformation/KT-lm-evaluation-harness/lm_eval/__main__.py", line 382, in cli_evaluate
+    results = evaluator.simple_evaluate(
+  File "/home/aitransformation/KT-lm-evaluation-harness/lm_eval/utils.py", line 397, in _wrapper
+    return fn(*args, **kwargs)
+  File "/home/aitransformation/KT-lm-evaluation-harness/lm_eval/evaluator.py", line 204, in simple_evaluate
+    lm = lm_eval.api.registry.get_model(model).create_from_arg_string(
+  File "/home/aitransformation/KT-lm-evaluation-harness/lm_eval/api/model.py", line 147, in create_from_arg_string
+    return cls(**args, **args2)
+  File "/home/aitransformation/KT-lm-evaluation-harness/lm_eval/models/huggingface.py", line 185, in __init__
+    self._create_model(
+  File "/home/aitransformation/KT-lm-evaluation-harness/lm_eval/models/huggingface.py", line 577, in _create_model
+    self._model = self.AUTO_MODEL_CLASS.from_pretrained(
+  File "/home/aitransformation/miniconda3/envs/aidatatf/lib/python3.10/site-packages/transformers/models/auto/auto_factory.py", line 559, in from_pretrained
+    return model_class.from_pretrained(
+  File "/home/aitransformation/miniconda3/envs/aidatatf/lib/python3.10/site-packages/transformers/modeling_utils.py", line 3990, in from_pretrained
+    resolved_archive_file, sharded_metadata = get_checkpoint_shard_files(
+  File "/home/aitransformation/miniconda3/envs/aidatatf/lib/python3.10/site-packages/transformers/utils/hub.py", line 1098, in get_checkpoint_shard_files
+    cached_filename = cached_file(
+  File "/home/aitransformation/miniconda3/envs/aidatatf/lib/python3.10/site-packages/transformers/utils/hub.py", line 403, in cached_file
+    resolved_file = hf_hub_download(
+  File "/home/aitransformation/miniconda3/envs/aidatatf/lib/python3.10/site-packages/huggingface_hub/utils/_deprecation.py", line 101, in inner_f
+    return f(*args, **kwargs)
+  File "/home/aitransformation/miniconda3/envs/aidatatf/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/home/aitransformation/miniconda3/envs/aidatatf/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 1232, in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+  File "/home/aitransformation/miniconda3/envs/aidatatf/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 1381, in _hf_hub_download_to_cache_dir
+    _download_to_tmp_and_move(
+KeyboardInterrupt

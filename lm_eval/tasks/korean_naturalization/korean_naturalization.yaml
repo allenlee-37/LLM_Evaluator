@@ -1,0 +1,27 @@
+task: korean_naturalization
+dataset_path: json
+dataset_name: null
+output_type: generate_until
+training_split: train
+validation_split: validation
+doc_to_text: !function utils.doc_to_text
+doc_to_target: "{{정답}}"
+should_decontaminate: true
+doc_to_decontamination_query: sentence
+metric_list:
+  - metric: exact_match
+    aggregation: mean
+    higher_is_better: true
+metadata:
+  version: 1.0
+dataset_kwargs:
+  trust_remote_code: true
+  data_files:
+    train: lm_eval/tasks/korean_naturalization/data/korean_naturalization_test.jsonl
+    validation: lm_eval/tasks/korean_naturalization/data/korean_naturalization_test.jsonl
+filter_list:
+  - name: "get-answer"
+    filter:
+      - function: "regex"
+        regex_pattern: "[①②③④㉠㉡]"
+      - function: "take_first"

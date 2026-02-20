@@ -1,0 +1,7 @@
+include: _template_yaml
+dataset_name: null
+task: korean_history_prehistoric_to_goryeo
+dataset_kwargs:
+  data_files:
+    train: lm_eval/tasks/KT_benchmarks/korean_history/data/korean_history_prehistoric_to_goryeo.jsonl
+    validation: lm_eval/tasks/KT_benchmarks/korean_history/data/korean_history_prehistoric_to_goryeo.jsonl

@@ -1,0 +1,8 @@
+dataset_name: Agricultural-Sciences
+include: _template_yaml
+task: kt_kmmlu_agricultural_sciences
+dataset_kwargs:
+  trust_remote_code: true
+  data_files:
+    test: ./lm_eval/tasks/kt_kmmlu/data/test/Agricultural_Sciences.jsonl
+    fewshot: ./lm_eval/tasks/kt_kmmlu/data/fewshot/KMMLU_Agricultural-Sciences_dev.jsonl

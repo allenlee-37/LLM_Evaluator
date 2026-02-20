@@ -1,0 +1,33 @@
+task: kt_boolq
+dataset_path: json
+dataset_name: null
+output_type: generate_until
+dataset_kwargs:
+  data_files: 
+      test: lm_eval/tasks/boolq/boolq_validation.jsonl
+training_split: null
+test_split: test
+doc_to_text: "Read the following passage and answer the question. \n
+
+Passage: {{passage}} \n
+
+Question: {{question}} \n
+
+Answer: Please respond with either 'True' or 'False' only."
+doc_to_target: "{{answer}}"
+metric_list:
+  - metric: exact_match
+    aggregation: mean
+    higher_is_better: true
+    ignore_case: true
+generation_kwargs:
+  do_sample: false
+  max_gen_toks: 256
+filter_list:
+  - name: "get-answer"
+    filter:
+      - function: "regex"
+        regex_pattern: "(?i)(true|false)"
+      - function: "take_first"
+metadata:
+  version: 1.0

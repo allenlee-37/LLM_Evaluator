@@ -1,0 +1,8 @@
+dataset_name: Economics
+include: _template_yaml
+task: kt_kmmlu_economics
+dataset_kwargs:
+  trust_remote_code: true
+  data_files:
+    test: ./lm_eval/tasks/kt_kmmlu/data/test/Economics.jsonl
+    fewshot: ./lm_eval/tasks/kt_kmmlu/data/fewshot/KMMLU_Economics_dev.jsonl
